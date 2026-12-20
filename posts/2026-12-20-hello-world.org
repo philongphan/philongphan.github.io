@@ -1,0 +1,35 @@
+#+TITLE: Hello, world
+#+DATE: <2026-12-20 Sun>
+#+DESCRIPTION: First post on the new blog.
+#+OPTIONS: toc:nil
+
+This blog is written in Org mode and published with `ox-publish`, the
+publishing system that ships with Org.
+
+Posts are plain =.org= files in =posts/=, styled by =static/style.css=,
+and rendered into =public/= by =make publish=.
+
+* Why Org mode?
+
+Because writing is nicer when the source is just text:
+
+- no build tooling beyond Emacs itself;
+- code blocks, tables, links and footnotes come for free;
+- the whole site is one small Elisp config file.
+
+#+begin_src emacs-lisp
+(defun hello ()
+  "Say hello."
+  (interactive)
+  (message "Hello, world!"))
+#+end_src
+
+#+begin_quote
+The best blog setup is the one you actually write in.
+#+end_quote
+
+* Writing a new post
+
+Create a new file in =posts/= with a date-prefixed name, for example
+=2026-12-21-my-new-post.org=, give it a =#+TITLE:= and a =#+DATE:=, and
+run =make publish=. It shows up on the home page automatically.

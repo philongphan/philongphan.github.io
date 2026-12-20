@@ -1,0 +1,84 @@
+#+TITLE: Blog
+
+Blog sources published with Org's built-in =ox-publish=.
+
+* Layout
+
+- =publish.el= :: publishing configuration (site title, HTML head, header and
+  footer, sitemap, projects).
+- =posts/= :: the Org files. =posts/index.org= is the auto-generated list of
+  posts (the home page); it is overwritten on every publish, so don't edit it.
+- =static/= :: files copied verbatim to the output (CSS, images, ...).
+- =public/= :: generated website; do not edit by hand.
+- =Makefile= :: convenience targets.
+
+* Requirements
+
+GNU Emacs 29 or newer (Org 9.6+ ships =ox-publish=). Nothing else; the
+build runs with =emacs -Q=, so your init file is not involved.
+
+* Building
+
+#+begin_src sh
+make publish      # clean and build everything into public/
+make serve        # publish, then preview at http://localhost:8000/
+make clean        # remove public/ and the generated index.org
+#+end_src
+
+Or without make:
+
+#+begin_src sh
+emacs -Q --batch -l publish.el --eval '(org-publish "blog" t)'
+#+end_src
+
+A plain =org-publish= run does not delete old output for posts you removed;
+=make publish= wipes =public/= first so the result always matches =posts/=.
+
+From inside Emacs (with your own config loaded):
+
+#+begin_src emacs-lisp
+(load-file "~/blog/publish.el")
+(org-publish "blog" t)
+#+end_src
+
+To preview the result, run =make serve= and open
+[[http://localhost:8000/][localhost:8000]].
+
+* Writing a post
+
+Create =posts/YYYY-MM-DD-slug.org=:
+
+#+begin_src org
+,#+TITLE: My post
+,#+DATE: <2026-12-21 Mon>
+,#+DESCRIPTION: One-line summary shown nowhere yet.
+,#+OPTIONS: toc:nil
+
+Body text...
+#+end_src
+
+The file name becomes its URL (=/YYYY-MM-DD-slug.html=). The home page
+listing is sorted by =#+DATE= (falling back to file modification time),
+newest first.
+
+* Deployment
+
+The repository is [[https://github.com/philongphan/philongphan.github.io][philongphan.github.io]].
+Every push to =main= triggers the GitHub Actions workflow in
+=.github/workflows/publish.yml=, which installs Emacs in a runner, runs
+=make publish= and deploys =public/= to GitHub Pages, so the site is live at
+[[https://philongphan.github.io/][philongphan.github.io]].
+
+Local commits are enough:
+
+#+begin_src sh
+git add -A && git commit -m "New post" && git push
+#+end_src
+
+* Customizing
+
+- Title, root directory, extra =<head>= tags: see the =defvar=s at the top of
+  =publish.el=.
+- Visual design: edit =static/style.css= (automatic light/dark mode).
+- Add images: drop them in =static/= and reference them as =/images/...=
+  after creating =static/images/=, or link with =[[file:/...]]=.
