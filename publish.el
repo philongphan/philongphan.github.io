@@ -37,10 +37,10 @@
 
 ;;;; Site settings
 
-(defvar blog-title "Claudius' Blog"
+(defvar blog-title "My articles"
   "Title shown in the site header.")
 
-(defvar blog-author "Claudius"
+(defvar blog-author "Phi-Long Phan"
   "Author name written to each page's metadata.")
 
 (defvar blog-root
